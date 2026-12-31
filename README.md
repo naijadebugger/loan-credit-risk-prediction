@@ -27,7 +27,7 @@ The features include applicant income, loan amount, loan term, CIBIL score, educ
 
 ## Exploratory Data Analysis (EDA)
 
-The initial analysis focuses on understanding the dataset, examining feature distributions and investigating patterns associated with loan approval.
+The analysis focuses on understanding the dataset, examining feature distributions and investigating patterns associated with loan approval.
 
 ### 1. Dataset Inspection
 
@@ -47,17 +47,24 @@ The dataset contains two loan application outcomes:
 | Rejected | 1,613 | 37.78% |
 | **Total** | **4,269** | **100%** |
 
-This helped establish the target distribution and introduced the importance of considering class balance when evaluating classification models.
+Approved applications represent the majority class.
+
+This introduced an important consideration for model evaluation: a classifier predicting the majority class for every application would achieve 62.22% accuracy without learning meaningful patterns.
+
+This provides a baseline against which future model performance can be compared.
 
 ### 3. Numerical Feature Analysis
 
 Used descriptive statistics and visualisations to investigate numerical features.
 
 The analysis included:
+
 - Mean and median.
 - Standard deviation.
 - Minimum and maximum values.
 - Feature distributions using histograms.
+- Boxplots for comparing approved and rejected applications.
+- Interquartile range (IQR) and potential outliers.
 
 ### 4. CIBIL Score Analysis
 
@@ -71,19 +78,58 @@ Key descriptive statistics:
 | Median | 600 |
 | Standard Deviation | 172.43 |
 
-A boxplot comparison also showed that approved applications had higher observed mean and median CIBIL scores than rejected applications in this dataset.
+A boxplot comparison showed that approved applications had higher observed mean and median CIBIL scores than rejected applications in this dataset.
 
 This provided an opportunity to explore the Interquartile Range (IQR), boxplots and potential outliers.
 
+### 5. Annual Income Analysis
+
+Compared annual income distributions across approved and rejected applications.
+
+Key observations:
+
+- The median annual incomes were very close.
+- Approved applicants had a wider IQR.
+- The distributions overlapped.
+
+This suggests that the central income values are similar, although approved applicants showed greater variation in the middle 50% of their income values.
+
+### 6. Loan Amount Analysis
+
+Examined how loan amounts differed between approved and rejected applications.
+
+Key observations:
+
+- Approved applicants had a higher median loan amount.
+- Approved applicants had a wider IQR.
+- The distributions overlapped.
+
+This indicates a difference in the central loan amount values, but loan amount alone does not perfectly distinguish the two outcomes.
+
+### 7. Loan Term Analysis
+
+Compared loan term distributions across the two loan status groups.
+
+Key observations:
+
+- Rejected applicants had a higher median loan term.
+- Approved applicants had a wider IQR.
+- The central distributions overlapped.
+- No obvious potential outliers were observed.
+
+These findings demonstrate that the direction of median differences varies across numerical features.
+
+The observations are descriptive and do not establish that any individual feature causes a particular loan approval outcome.
+
 ## Tools and Technologies
 
-- **Python** – Programming language.
-- **Jupyter Notebook** – Interactive development and analysis.
-- **Pandas** – Data manipulation and analysis.
-- **NumPy** – Numerical computing.
-- **Matplotlib** – Data visualisation.
-- **Seaborn** – Statistical visualisation.
-- **Scikit-learn** – Planned for preprocessing and machine learning.
+- **Python** - Programming language.
+- **Jupyter Notebook** - Interactive development and analysis.
+- **Pandas** - Data manipulation and analysis.
+- **NumPy** - Numerical computing.
+- **Matplotlib** - Data visualisation.
+- **Seaborn** - Statistical visualisation.
+- **Scikit-learn** - Planned for preprocessing and machine learning.
 
 ## Project Structure
 
@@ -96,12 +142,14 @@ loan-credit-risk-prediction/
 ├── notebooks/
 │   └── exploratory-data-analysis.ipynb
 │
+├── docs/
+│   ├── concepts-learned.md
+│   ├── challenges.md
+│   └── eda-notes.md
+│
 ├── README.md
 └── requirements.txt
 ```
-
-*The structure above describes the intended organisation; adjust it to match the actual repository.*
-
 ## Current Progress
 
 - [x] Dataset selection and loading
@@ -112,6 +160,9 @@ loan-credit-risk-prediction/
 - [x] Numerical feature exploration
 - [x] CIBIL score distribution analysis
 - [x] CIBIL score comparison by loan status
+- [x] Annual income comparison by loan status
+- [x] Loan amount comparison by loan status
+- [x] Loan term comparison by loan status
 - [ ] Categorical feature analysis
 - [ ] Feature relationships and correlation analysis
 - [ ] Data preprocessing
@@ -125,7 +176,9 @@ Through this project, I'm working towards understanding:
 - How to explore and interpret real-world datasets.
 - How descriptive statistics help explain data.
 - How to identify patterns using visualisations.
+- How to interpret boxplots, medians and IQR.
 - How to investigate relationships between features and target variables.
+- How class distribution affects model evaluation.
 - How to prepare data for supervised machine learning.
 - How to train and evaluate classification models.
 
@@ -137,10 +190,11 @@ The longer-term goal is to extend this project into a full-stack application, wi
 
 ## Project Status
 
-**Currently in development – Exploratory Data Analysis stage.**
+**Currently in development - Exploratory Data Analysis stage.**
 
 This is an ongoing learning project. Findings and implementation will be documented as development progresses.
 
+---
 
 **Author:** Chibuikem Victor Ugwu
 
