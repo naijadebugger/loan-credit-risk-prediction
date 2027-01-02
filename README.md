@@ -2,15 +2,17 @@
 
 An exploratory machine learning project focused on understanding loan application data and identifying patterns associated with loan approval decisions.
 
-This project is part of my journey into Machine Learning, where I'm learning to work through the complete ML workflow, from data exploration and preprocessing to model development and evaluation.
+This project is part of my journey into Machine Learning, where I'm learning to work through the machine learning workflow, from data exploration and preprocessing to model development and evaluation.
 
 ## Project Overview
 
 Loan approval decisions involve several factors relating to an applicant's financial background, assets and credit history.
 
-The goal of this project is to explore a loan application dataset, understand the relationships between its features and the loan approval outcome, and eventually develop classification models to predict loan approval.
+The goal of this project is to explore a loan application dataset, understand the relationships between its features and the loan approval outcome, and eventually develop classification models to predict whether an application will be approved or rejected.
 
-Rather than jumping straight into model training, I'm starting with Exploratory Data Analysis (EDA) to understand the data and the patterns it contains.
+Rather than jumping straight into model training, I started with **Exploratory Data Analysis (EDA)** to understand the data, identify patterns and determine what needs to be considered before preparing it for machine learning.
+
+EDA helped me understand the structure and quality of the dataset, examine feature distributions and investigate differences between approved and rejected applications.
 
 ## Dataset
 
@@ -18,16 +20,28 @@ Rather than jumping straight into model training, I'm starting with Exploratory 
 
 The dataset contains:
 
-- **4,269** loan application records.
-- **13** columns.
+- 4,269 loan application records.
+- 13 columns.
 - Numerical and categorical features.
 - `loan_status` as the target variable.
 
 The features include applicant income, loan amount, loan term, CIBIL score, education, self-employment status and asset values.
 
+The target variable, `loan_status`, contains the actual loan application outcome: Approved or Rejected.
+
+The other columns are potential input features that a machine learning model can use to learn patterns associated with those outcomes.
+
 ## Exploratory Data Analysis (EDA)
 
-The analysis focuses on understanding the dataset, examining feature distributions and investigating patterns associated with loan approval.
+The purpose of the EDA stage was to understand the dataset before model development.
+
+The analysis focused on:
+
+1. Understanding the structure and quality of the data.
+2. Examining the distribution of the target variable.
+3. Investigating numerical features.
+4. Comparing numerical and categorical features against loan status.
+5. Identifying considerations for data preprocessing.
 
 ### 1. Dataset Inspection
 
@@ -36,6 +50,9 @@ The analysis focuses on understanding the dataset, examining feature distributio
 - Identified numerical and categorical features.
 - Checked for missing values.
 - Identified `loan_status` as the target variable.
+- Identified `loan_id` as an identifier rather than a predictive feature.
+
+No missing values were identified during the initial inspection.
 
 ### 2. Target Variable Distribution
 
@@ -49,9 +66,9 @@ The dataset contains two loan application outcomes:
 
 Approved applications represent the majority class.
 
-This introduced an important consideration for model evaluation: a classifier predicting the majority class for every application would achieve 62.22% accuracy without learning meaningful patterns.
+This introduced an important consideration for model evaluation: a classifier predicting Approved for every application would achieve approximately 62.22% accuracy without learning meaningful patterns from the other features.
 
-This provides a baseline against which future model performance can be compared.
+This provides a majority-class baseline against which future model performance can be compared.
 
 ### 3. Numerical Feature Analysis
 
@@ -119,17 +136,57 @@ Key observations:
 
 These findings demonstrate that the direction of median differences varies across numerical features.
 
-The observations are descriptive and do not establish that any individual feature causes a particular loan approval outcome.
+### 8. Categorical Feature Analysis
+
+Examined categorical features to investigate differences in loan outcomes across applicant groups.
+
+#### Education
+
+Compared loan approval outcomes between Graduate and Not Graduate applicants.
+
+| Education | Approved | Rejected | Rejection Rate |
+|---|---:|---:|---:|
+| Graduate | 1,339 | 805 | 37.55% |
+| Not Graduate | 1,317 | 808 | 38.02% |
+
+The rejection rates were very close, with a difference of less than one percentage point.
+
+This suggests that education status alone does not clearly distinguish approved and rejected applications in this dataset.
+
+#### Self-employment
+
+Compared loan outcomes between self-employed and non-self-employed applicants.
+
+The rejection rates were:
+
+- Not self-employed: approximately 37.80%.
+- Self-employed: approximately 37.77%.
+
+The percentages were almost identical, indicating little difference in rejection rates between the two groups in this dataset.
+
+### EDA Takeaways
+
+The analysis helped establish several considerations for the next stage:
+
+- The target classes are not equally represented, so model evaluation should consider more than accuracy.
+- `loan_id` is an identifier and should not be used as a predictive feature.
+- Categorical features such as `education` and `self_employed` will need numerical encoding before they can be used by most machine learning algorithms.
+- Numerical features have different ranges, so scaling may be relevant depending on the algorithm selected.
+- Potential outliers should be investigated rather than automatically removed.
+- Overlapping distributions mean we should not assume that an individual feature can independently distinguish approved from rejected applications.
+- The education and self-employment comparisons showed similar rejection rates across their respective groups.
+
+These observations do not establish causation or prove which features will be most useful for prediction. Model training and evaluation will help investigate their predictive usefulness.
 
 ## Tools and Technologies
 
-- **Python** - Programming language.
-- **Jupyter Notebook** - Interactive development and analysis.
-- **Pandas** - Data manipulation and analysis.
-- **NumPy** - Numerical computing.
-- **Matplotlib** - Data visualisation.
-- **Seaborn** - Statistical visualisation.
-- **Scikit-learn** - Planned for preprocessing and machine learning.
+- Python - Programming language.
+- Jupyter Notebook - Interactive development and analysis.
+- Pandas - Data manipulation and analysis.
+- NumPy - Numerical computing.
+- Matplotlib - Data visualisation.
+- Seaborn - Statistical visualisation.
+- Scikit-learn - Planned for preprocessing and machine learning.
 
 ## Project Structure
 
@@ -150,7 +207,12 @@ loan-credit-risk-prediction/
 ├── README.md
 └── requirements.txt
 ```
+
+This represents the intended project organisation. Update the tree if the actual repository structure differs.
+
 ## Current Progress
+
+### Exploratory Data Analysis
 
 - [x] Dataset selection and loading
 - [x] Initial dataset inspection
@@ -163,11 +225,20 @@ loan-credit-risk-prediction/
 - [x] Annual income comparison by loan status
 - [x] Loan amount comparison by loan status
 - [x] Loan term comparison by loan status
-- [ ] Categorical feature analysis
-- [ ] Feature relationships and correlation analysis
-- [ ] Data preprocessing
-- [ ] Model development
-- [ ] Model evaluation and comparison
+- [x] Education comparison by loan status
+- [x] Self-employment comparison by loan status
+- [x] EDA findings and learning documentation
+
+### Next Stages
+
+- [ ] Separate features (`X`) from target (`y`)
+- [ ] Prepare training and testing datasets
+- [ ] Encode categorical features
+- [ ] Apply appropriate numerical preprocessing
+- [ ] Train classification models
+- [ ] Evaluate model performance
+- [ ] Compare models against the majority-class baseline
+- [ ] Document results and limitations
 
 ## Learning Objectives
 
@@ -190,14 +261,14 @@ The longer-term goal is to extend this project into a full-stack application, wi
 
 ## Project Status
 
-**Currently in development - Exploratory Data Analysis stage.**
+**Exploratory Data Analysis completed. Data preprocessing is the next stage.**
 
-This is an ongoing learning project. Findings and implementation will be documented as development progresses.
+This is an ongoing learning project. Findings, implementation decisions and challenges will be documented as development progresses.
 
----
+## Author
 
-**Author:** Chibuikem Victor Ugwu
+**Chibuikem Victor Ugwu**
 
-**GitHub:** [@naijadebugger](https://github.com/naijadebugger)
+GitHub: [@naijadebugger](https://github.com/naijadebugger)
 
-**Portfolio:** [NaijaDebugger](https://naijadebugger.vercel.app)
+Portfolio: [NaijaDebugger](https://naijadebugger.vercel.app)

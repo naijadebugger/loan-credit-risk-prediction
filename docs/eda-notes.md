@@ -1,176 +1,282 @@
 # Exploratory Data Analysis Notes
 
-This document records the observations made during the exploratory data analysis stage of the Loan Credit Risk Prediction project.
+This document records the observations made during the exploratory data analysis stage of the Loan Approval Prediction project.
 
-The objective is to understand the dataset, examine relationships between applicant characteristics and loan approval outcomes, and identify patterns worth investigating during modelling.
+The objective was to understand the dataset, examine relationships between applicant characteristics and loan approval outcomes, and identify considerations for the next stage of the machine learning workflow.
 
-## 1. Target variable
+## 1. Dataset Overview
 
-The target variable is `loan_status`.
+**Dataset:** Loan Approval Prediction Dataset
 
-It contains two outcomes:
+**Source:** Kaggle
 
-- Approved
-- Rejected
+| Property | Value |
+|---|---:|
+| Number of records | 4,269 |
+| Number of columns | 13 |
+| Target variable | `loan_status` |
+| Target categories | Approved, Rejected |
 
-### Class distribution
+The dataset contains numerical and categorical information about loan applicants and their applications.
 
-| Loan status | Count | Percentage |
+Examples include income, loan amount, loan term, CIBIL score, education, self-employment status and asset values.
+
+## 2. Initial Dataset Inspection
+
+The initial inspection covered:
+
+- Dataset dimensions and structure.
+- Column names and data types.
+- Numerical and categorical features.
+- Missing values.
+- Identification of the target variable.
+- Identification of the application identifier.
+
+### Observations
+
+- `loan_status` is the target variable.
+- `loan_id` is an identifier, not an applicant characteristic.
+- The dataset contains numerical and categorical features.
+- No missing values were identified during the initial inspection.
+
+### Implications
+
+The dataset was suitable for continuing the exploratory analysis.
+
+The identifier should be excluded from the predictive input features.
+
+Missing-value imputation was not required based on the initial inspection.
+
+## 3. Target Variable Distribution
+
+The target variable contains two categories:
+
+| Loan Status | Count | Percentage |
 |---|---:|---:|
 | Approved | 2,656 | 62.22% |
 | Rejected | 1,613 | 37.78% |
-| Total | 4,269 | 100% |
+| **Total** | **4,269** | **100%** |
 
-**Observation**
+### Observations
 
-Approved applications represent the majority class.
+- Approved applications make up approximately 62.22% of the dataset.
+- Rejected applications make up approximately 37.78%.
+- Approved is the majority class.
 
-The distribution is moderately imbalanced, which makes it important to evaluate model performance beyond accuracy.
+### Implications
 
-A majority-class baseline would achieve 62.22% accuracy by predicting approved for every application.
+The classes are not equally represented.
 
-## 2. Numerical feature analysis
+A classifier predicting Approved for every application would achieve approximately 62.22% accuracy.
 
-Boxplots were used to compare numerical features across the two loan-status groups.
+This provides a majority-class baseline for comparing future models.
 
-### CIBIL score
+Model evaluation should consider how well the model identifies both classes, rather than relying on accuracy alone.
 
-**Observation**
+## 4. CIBIL Score Analysis
 
-Approved applicants have a higher median CIBIL score than rejected applicants.
+The CIBIL score was examined using descriptive statistics and visualisations.
 
-This suggests an association between higher CIBIL scores and approval outcomes in this dataset.
+### Descriptive Statistics
 
-The feature's predictive usefulness will need to be assessed during modelling.
+| Statistic | Value |
+|---|---:|
+| Mean | 599.94 |
+| Median | 600 |
+| Standard Deviation | 172.43 |
 
-### Annual income
+### Comparison by Loan Status
 
-**Observations**
+The comparison showed that approved applications had higher observed mean and median CIBIL scores than rejected applications in this dataset.
 
-- The median annual incomes of both groups are very close.
-- Approved applicants have a wider IQR.
-- The distributions overlap.
+### Interpretation
 
-**Interpretation**
+The observed difference suggests an association between CIBIL scores and loan approval outcomes in this dataset.
 
-The central income values are similar, although the middle 50% of approved applicants' income values show greater spread.
+However, this analysis does not establish causation or prove how useful the feature will be in a trained model.
 
-Annual income alone does not clearly separate the two groups.
+## 5. Annual Income Analysis
 
-### Loan amount
+Annual income distributions were compared across approved and rejected applications.
 
-**Observations**
+### Observations
 
-- Approved applicants have a higher median loan amount.
-- Approved applicants have a wider IQR.
-- The distributions overlap.
+- The median annual incomes were very close.
+- Approved applicants had a wider IQR.
+- The distributions overlapped.
 
-**Interpretation**
+### Interpretation
 
-The typical middle loan amount is higher among approved applicants.
+The central income values were similar across the two groups.
 
-However, the overlapping distributions indicate that loan amount alone does not perfectly distinguish approval outcomes.
+However, the wider IQR among approved applicants indicates greater variation within their middle 50% of income values.
 
-### Loan term
+The overlap means annual income alone does not clearly separate all approved and rejected applications.
 
-**Observations**
+## 6. Loan Amount Analysis
 
-- Rejected applicants have a higher median loan term.
-- Approved applicants have a wider IQR.
-- The central boxes overlap.
-- The rejected group's central box appears to fall within the approved group's central box.
-- No obvious potential outliers are visible.
+Loan amount distributions were compared across the two loan-status groups.
 
-**Interpretation**
+### Observations
 
-The typical middle loan term is higher among rejected applicants.
+- Approved applicants had a higher median loan amount.
+- Approved applicants had a wider IQR.
+- The distributions overlapped.
 
-Approved applicants show greater variation in their central loan-term values.
+### Interpretation
 
-The overlap indicates that both groups share central loan-term values.
+The central loan amount was higher among approved applications in this dataset.
+
+However, the overlapping distributions indicate that loan amount alone does not perfectly distinguish the two outcomes.
+
+## 7. Loan Term Analysis
+
+Loan term distributions were compared across approved and rejected applications.
+
+### Observations
+
+- Rejected applicants had a higher median loan term.
+- Approved applicants had a wider IQR.
+- The central boxes overlapped.
+- The rejected group's central box appeared to fall within the approved group's central box.
+- No obvious potential outliers were observed.
+
+### Interpretation
+
+The rejected group had a higher central loan-term value, while the approved group showed greater variation within its middle 50%.
 
 The apparent containment of the rejected box applies only to the middle 50% represented by the boxes, not necessarily the entire distributions.
 
-## 3. Summary of numerical observations
+## 8. Categorical Feature Analysis
 
-| Feature | Higher median | Wider IQR |
+Categorical features were examined to investigate differences in loan outcomes across applicant groups.
+
+Frequency tables were used to compare the number of approved and rejected applications within each category.
+
+Percentages were also calculated to make comparisons between groups of different sizes more meaningful.
+
+### Education
+
+The education feature contains two categories:
+
+- Graduate.
+- Not Graduate.
+
+The comparison produced the following results:
+
+| Education | Approved | Rejected | Total |
+|---|---:|---:|---:|
+| Graduate | 1,339 | 805 | 2,144 |
+| Not Graduate | 1,317 | 808 | 2,125 |
+| **Total** | **2,656** | **1,613** | **4,269** |
+
+The rejection rate within each education group was:
+
+| Education | Rejection Rate |
+|---|---:|
+| Graduate | 37.55% |
+| Not Graduate | 38.02% |
+
+**Interpretation**
+
+The rejection rates were very close, with a difference of approximately 0.48 percentage points.
+
+There was no substantial difference in the observed rejection rates between the two education categories.
+
+This does not prove that education has no predictive value when considered alongside other features.
+
+### Self-employment
+
+The self-employment feature was also compared against loan status.
+
+The rejection rates were:
+
+| Self-employment Status | Rejection Rate |
+|---|---:|
+| No | 37.80% |
+| Yes | 37.77% |
+
+**Interpretation**
+
+The rejection rates were almost identical, with a difference of approximately 0.03 percentage points.
+
+This suggests very little difference in the observed rejection rates between self-employed and non-self-employed applicants.
+
+The comparison is descriptive and does not establish whether the feature contributes to predictions when combined with other information.
+
+## 9. Summary of Numerical Observations
+
+| Feature | Higher Median | Wider IQR |
 |---|---|---|
 | CIBIL score | Approved | Further comparison needed |
 | Annual income | Very close | Approved |
 | Loan amount | Approved | Approved |
 | Loan term | Rejected | Approved |
 
-### General observations
+### General Observations
 
 The direction of median differences is not consistent across all numerical features.
 
-Approved applicants have higher median values for CIBIL score and loan amount, while rejected applicants have a higher median loan term.
+- Approved applicants had higher observed mean and median CIBIL scores.
+- Annual income medians were very close.
+- Approved applicants had a higher median loan amount.
+- Rejected applicants had a higher median loan term.
 
-Annual income medians are very close.
+The approved group also had a wider IQR for annual income, loan amount and loan term.
 
-This reinforces the importance of examining multiple features instead of assuming that one characteristic determines the loan outcome.
+The IQR comparison for CIBIL score has not been recorded because it has not been confirmed.
 
-## 4. Important interpretation notes
+## 10. Overall EDA Findings
 
-- A higher median does not mean every applicant in that group has a higher value.
-- A wider IQR indicates greater variation in the middle 50% of observations.
-- Overlapping boxplots do not automatically mean a feature is useless.
-- Potential outliers are not necessarily errors.
-- Differences observed in EDA are associations, not proof of causation.
-- Numerical features may provide additional information when considered together.
+The analysis established several observations about the dataset:
 
-## 5. Categorical feature analysis
+1. The dataset contains 4,269 applications and 13 columns.
+2. `loan_status` is the target variable.
+3. Approved applications form the majority class.
+4. `loan_id` is an identifier rather than a predictive feature.
+5. Numerical features show different distribution patterns across loan outcomes.
+6. Some numerical distributions overlap.
+7. The direction of median differences varies across numerical features.
+8. Education and self-employment rejection rates are very similar across their respective groups.
+9. Categorical features need appropriate preparation before modelling.
 
-Categorical analysis is the next stage of the EDA.
+These findings help guide preprocessing, but they do not establish which features will produce the best predictions.
 
-The first feature to investigate is `education`, which contains:
+## 11. Preprocessing Considerations
 
-- Graduate
-- Not Graduate
+Based on the EDA, the following decisions and considerations will guide the next stage.
 
-The initial frequency table will be generated using:
+| Finding | Consideration for preprocessing |
+|---|---|
+| `loan_status` is the target | Separate it from the input features. |
+| `loan_id` is an identifier | Exclude it from the predictive features. |
+| `education` and `self_employed` are categorical | Encode them into numerical representations. |
+| Numerical features have different ranges | Consider scaling depending on the selected algorithm. |
+| Approved is the majority class | Use appropriate evaluation metrics and compare against the baseline. |
+| Potential outliers were observed | Investigate their relevance before deciding how to handle them. |
+| Some feature distributions overlap | Avoid assuming individual features will independently predict the outcome. |
+| Categorical rejection rates are similar | Avoid assuming these individual categorical features clearly separate the outcomes. |
 
-```python
-pd.crosstab(
-    df["education"],
-    df["loan_status"]
-)
-```
+## 12. Next Stage: Data Preprocessing
 
-The counts will show the number of approved and rejected applications within each education category.
+The exploratory analysis is complete.
 
-The comparison should then be converted into percentages within each education group.
+The next stage is data preprocessing.
 
-This avoids interpreting raw counts without considering differences in group sizes.
+The planned tasks are:
 
-**Status:** Pending.
+1. Separate the input features (`X`) from the target (`y`).
+2. Prepare training and testing datasets.
+3. Encode categorical features.
+4. Apply appropriate numerical preprocessing.
+5. Avoid data leakage during preparation.
+6. Train classification models.
+7. Evaluate and compare model performance.
 
-Other categorical features will be examined afterwards.
+The majority-class baseline of approximately 62.22% will serve as an initial reference when evaluating the trained models.
 
-## 6. Remaining numerical analysis
+## Final Note
 
-Additional numerical features include:
+EDA helped me understand what the dataset contains, how its values are distributed and what needs to be considered before modelling.
 
-- Residential asset value.
-- Commercial asset value.
-- Luxury asset value.
-- Bank asset value.
-
-These will be considered after the key categorical analysis, depending on time and their relevance to the project.
-
-## 7. Next steps
-
-1. Complete categorical feature analysis.
-2. Review the remaining numerical features.
-3. Investigate missing values.
-4. Identify data quality issues.
-5. Prepare the features for modelling.
-6. Train and evaluate classification models.
-
-## Final note
-
-EDA is helping me understand the data before modelling.
-
-The observations documented here are preliminary findings, not final conclusions about loan approval decisions.
-
-Further investigation and model evaluation will be needed to determine how useful these features are for prediction.
+The observations documented here describe patterns in the dataset. They should not be interpreted as proof of causation or as evidence of a model's predictive performance.
